@@ -1,4 +1,5 @@
 ﻿
+using Microsoft.EntityFrameworkCore;
 using VolunteerBoardMini.Data.Data;
 using VolunteerBoardMini.Data.Entities;
 using VolunteerBoardMini.Services.Contracts;
@@ -15,9 +16,10 @@ namespace VolunteerBoardMini.Services
             _context = context;
         }
 
-        public List<VolunteerInitiativeDto> GetAllDtos()
+        public Task<List<VolunteerInitiativeDto>> GetAllAsync()
         {
             return _context.VolunteerInitiatives
+                .OrderBy(i => i.Name)
                 .Select(i => new VolunteerInitiativeDto
                 {
                     Id = i.Id,
@@ -27,13 +29,33 @@ namespace VolunteerBoardMini.Services
                     RequiredVolunteers = i.RequiredVolunteers,
                     Description = i.Description
                 })
-                .ToList();
+                .ToListAsync();
         }
 
-        public void Add(VolunteerInitiative initiative)
+        public Task<bool> ExistsAsync(string name, string location)
         {
+            var normalizedName = name.Trim().ToLower();
+            var normalizedLocation = location.Trim().ToLower();
+
+            return _context.VolunteerInitiatives.AnyAsync(i =>
+                i.Name.ToLower() == normalizedName &&
+                i.Location.ToLower() == normalizedLocation);
+        }
+
+        public async Task CreateAsync(VolunteerInitiativeCreateDto dto)
+        {
+            var initiative = new VolunteerInitiative
+            {
+                Name = dto.Name.Trim(),
+                Organizer = dto.Organizer.Trim(),
+                Location = dto.Location.Trim(),
+                RequiredVolunteers = dto.RequiredVolunteers,
+                Description = dto.Description.Trim()
+            };
+
             _context.VolunteerInitiatives.Add(initiative);
-            _context.SaveChanges();
+
+            await _context.SaveChangesAsync();
         }
     }
 }

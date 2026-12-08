@@ -2,6 +2,7 @@
 using Microsoft.EntityFrameworkCore;
 using VolunteerBoardMini.Data.Data;
 using VolunteerBoardMini.Services.Contracts;
+using VolunteerBoardMini.Web.Mappings;
 
 namespace VolunteerBoardMini.Web
 {
@@ -18,6 +19,8 @@ namespace VolunteerBoardMini.Web
             builder.Services.AddScoped<
                 IVolunteerInitiativeService,
                 VolunteerBoardMini.Services.VolunteerInitiativeService>();
+
+            builder.Services.AddAutoMapper(typeof(WebProfile).Assembly);
 
             builder.Services.AddControllersWithViews();
 

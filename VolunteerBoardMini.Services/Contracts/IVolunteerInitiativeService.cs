@@ -1,13 +1,14 @@
 ﻿
-using VolunteerBoardMini.Data.Entities;
 using VolunteerBoardMini.Services.DTOs.VolunteerInitiatives;
 
 namespace VolunteerBoardMini.Services.Contracts
 {
     public interface IVolunteerInitiativeService
     {
-        List<VolunteerInitiativeDto> GetAllDtos();
+        Task<List<VolunteerInitiativeDto>> GetAllAsync();
 
-        void Add(VolunteerInitiative initiative);
+        Task<bool> ExistsAsync(string name, string location);
+
+        Task CreateAsync(VolunteerInitiativeCreateDto dto);
     }
 }
