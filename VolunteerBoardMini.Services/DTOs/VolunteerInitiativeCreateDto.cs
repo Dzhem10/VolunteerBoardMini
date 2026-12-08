@@ -1,9 +1,8 @@
-﻿namespace VolunteerBoardMini.Data.DTOs
+﻿
+namespace VolunteerBoardMini.Services.DTOs.VolunteerInitiatives
 {
-    public class VolunteerInitiativeDto
+    public class VolunteerInitiativeCreateDto
     {
-        public int Id { get; set; }
-
         public string Name { get; set; } = string.Empty;
 
         public string Organizer { get; set; } = string.Empty;
