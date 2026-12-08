@@ -10,8 +10,4 @@
     <ProjectReference Include="..\VolunteerBoardMini.Library\VolunteerBoardMini.Data.csproj" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="DTOs\VolunteerInitiatives\" />
-  </ItemGroup>
-
 </Project>

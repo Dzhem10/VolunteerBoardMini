@@ -1,15 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿
+using Microsoft.AspNetCore.Mvc;
 using VolunteerBoardMini.Data.Entities;
-using VolunteerBoardMini.Data.Services;
-using VolunteerBoardMini.Data.DTOs;
+using VolunteerBoardMini.Services.Contracts;
 
 namespace VolunteerBoardMini.Web.Controllers
 {
     public class VolunteerInitiativesController : Controller
     {
-        private readonly VolunteerInitiativeService _service;
+        private readonly IVolunteerInitiativeService _service;
 
-        public VolunteerInitiativesController(VolunteerInitiativeService service)
+        public VolunteerInitiativesController(
+            IVolunteerInitiativeService service)
         {
             _service = service;
         }

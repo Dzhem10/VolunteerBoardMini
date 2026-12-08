@@ -2,7 +2,7 @@
 using VolunteerBoardMini.Data.Data;
 using VolunteerBoardMini.Data.Entities;
 using VolunteerBoardMini.Services.Contracts;
-using VolunteerBoardMini.Data.DTOs;
+using VolunteerBoardMini.Services.DTOs.VolunteerInitiatives;
 
 namespace VolunteerBoardMini.Services
 {
