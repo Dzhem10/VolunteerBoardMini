@@ -15,6 +15,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\VolunteerBoardMini.Library\VolunteerBoardMini.Data.csproj" />
+    <ProjectReference Include="..\VolunteerBoardMini.Services\VolunteerBoardMini.Services.csproj" />
   </ItemGroup>
 
 </Project>
