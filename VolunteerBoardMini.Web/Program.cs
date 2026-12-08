@@ -1,6 +1,7 @@
 using VolunteerBoardMini.Data.Services;
 using Microsoft.EntityFrameworkCore;
 using VolunteerBoardMini.Data.Data;
+using VolunteerBoardMini.Services.Contracts;
 
 namespace VolunteerBoardMini.Web
 {
@@ -15,6 +16,10 @@ namespace VolunteerBoardMini.Web
         builder.Configuration.GetConnectionString("DefaultConnection")));
 
             builder.Services.AddScoped<VolunteerInitiativeService>();
+
+            builder.Services.AddScoped<
+    IVolunteerInitiativeService,
+    VolunteerBoardMini.Services.VolunteerInitiativeService>();
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
